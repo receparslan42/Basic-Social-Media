@@ -1,15 +1,18 @@
-*.iml
+# Gradle
 .gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
 /build
-/captures
+
+# Native build
 .externalNativeBuild
 .cxx
+
+# Local SDK path
 local.properties
+
+# Android Studio
+*.iml
+/.idea/
+/captures
+
+# macOS
+.DS_Store

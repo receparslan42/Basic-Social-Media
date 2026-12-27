@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single color icon layer for themed icons on Android 13 and above -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M45.5,34H60.69A10.6,10.6 0 0 0 60.43,39.4Q61.42,44.07 63.22,46.24Q65.67,46.84 69.69,47.74A10.6,10.6 0 0 0 75,46.93V61.5A12.5,12.5 0 0 1 62.5,74H45.5A12.5,12.5 0 0 1 33,61.5V46.5A12.5,12.5 0 0 1 45.5,34ZM43.4,54A10.6,10.6 0 1 0 64.6,54A10.6,10.6 0 1 0 43.4,54ZM38.9,41.8A2.3,2.3 0 1 0 43.5,41.8A2.3,2.3 0 1 0 38.9,41.8Z" />
+
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M47.6,54A6.4,6.4 0 1 0 60.4,54A6.4,6.4 0 1 0 47.6,54Z" />
+
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M62.78,38.9A8.2,8.2 0 1 1 69.94,45.36Q66.83,44.66 64.63,44.55Q63.55,42.51 62.78,38.9ZM70.8,41.77C69.22,40.42 66.3,38.4 66.3,36.06C66.3,34.26 67.65,33.36 68.69,33.36C69.67,33.36 70.44,33.99 70.8,34.89C71.16,33.99 71.92,33.36 72.91,33.36C73.95,33.36 75.3,34.26 75.3,36.06C75.3,38.4 72.38,40.42 70.8,41.77Z" />
+
+</vector>

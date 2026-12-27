@@ -7,8 +7,8 @@ import android.net.NetworkCapabilities
 import androidx.appcompat.app.AlertDialog
 
 object Internet {
-    // Function to check internet connection
-    fun checkConnection(activity: Activity) {
+    // Function to check internet connection, returns false and shows a dialog if there is none
+    fun checkConnection(activity: Activity): Boolean {
         val connectivityManager = activity.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val capabilities = connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
 
@@ -24,6 +24,8 @@ object Internet {
                     activity.finish()
                 }.setCancelable(false)
                 .show()
+            return false
         }
+        return true
     }
 }

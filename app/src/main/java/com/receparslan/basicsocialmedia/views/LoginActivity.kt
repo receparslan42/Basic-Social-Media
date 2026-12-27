@@ -1,15 +1,19 @@
 package com.receparslan.basicsocialmedia.views
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.auth
 import com.receparslan.basicsocialmedia.R
 import com.receparslan.basicsocialmedia.databinding.ActivityLoginBinding
@@ -27,7 +31,8 @@ class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // The app always uses the light theme, so keep the system bar icons dark
+        enableEdgeToEdge(SystemBarStyle.light(Color.TRANSPARENT, Color.BLACK), SystemBarStyle.light(Color.TRANSPARENT, Color.BLACK))
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -70,7 +75,11 @@ class LoginActivity : AppCompatActivity() {
                         loginIntent()
                     } else {
                         // If sign in fails, display a message to the user.
-                        Toast.makeText(baseContext, "User not found. Please check your e-mail and password!", Toast.LENGTH_SHORT).show()
+                        val message = when (task.exception) {
+                            is FirebaseAuthInvalidCredentialsException, is FirebaseAuthInvalidUserException -> "User not found. Please check your e-mail and password!"
+                            else -> "Could not connect. Please check your internet!"
+                        }
+                        Toast.makeText(baseContext, message, Toast.LENGTH_SHORT).show()
                     }
                 }
         } else {
@@ -93,5 +102,6 @@ class LoginActivity : AppCompatActivity() {
         val intent = Intent(this, MainActivity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         startActivity(intent)
+        finish() // The back button should not return to the login page
     }
 }

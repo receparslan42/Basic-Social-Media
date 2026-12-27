@@ -4,9 +4,11 @@ A minimal social media app built with Kotlin and Android. Users can register and
 
 - Package: `com.receparslan.basicsocialmedia`
 - Min SDK: 24
-- Target/Compile SDK: 36
-- Kotlin: 2.2.21 (JVM toolchain 21)
-- Android Gradle Plugin: 8.13.1
+- Target SDK: 37
+- Compile SDK: 37.2
+- Kotlin: 2.5.0 (JVM toolchain 25)
+- Android Gradle Plugin: 9.5.3
+- Gradle: 9.9.4
 
 ## Features
 - Email/password authentication (Firebase Auth)
@@ -18,7 +20,7 @@ A minimal social media app built with Kotlin and Android. Users can register and
 
 ## Tech Stack
 - Kotlin, AndroidX, Material Components
-- Firebase: Auth, Cloud Firestore, Storage, Analytics (BOM `34.6.0`)
+- Firebase: Auth, Cloud Firestore, Storage, Analytics (BOM `35.3.0`)
 - Image loading: Picasso
 - View Binding enabled
 
@@ -32,28 +34,36 @@ A minimal social media app built with Kotlin and Android. Users can register and
 - `app/src/main/AndroidManifest.xml`: Activities and permissions
 
 ## Requirements
-- Android Studio (latest)
-- JDK 21 (project uses JVM toolchain 21)
+- Latest stable Android Studio (it must support AGP 9.5)
+- JDK 25 (bundled with Android Studio, the project uses JVM toolchain 25)
 - An Android device/emulator (API 24+)
 - Firebase project with Email/Password Auth, Cloud Firestore, and Storage enabled
 
 ## Setup
 1. Clone the repository and open in Android Studio.
 2. Ensure you have a Firebase project. Download your `google-services.json` and place it in `app/`.
-   - This repo already contains a `google-services.json`. Replace it with your own if you are forking.
+   - This repo does not contain a `google-services.json`, and the app cannot be built without it.
+   - Register the Android app in Firebase with the package name `com.receparslan.basicsocialmedia`.
 3. In Firebase Console:
    - Enable Authentication: Email/Password
    - Create a Cloud Firestore database
    - Enable Cloud Storage
-4. (Optional) Adjust Firestore/Storage rules for development. Example permissive rules (DO NOT use in production):
+4. Set the Firestore and Storage rules. With these example rules, signed-in users can read everything, but only the owner of a post can change or delete it and its image:
 
    Firestore rules
    ```
    rules_version = '2';
    service cloud.firestore {
      match /databases/{database}/documents {
-       match /{document=**} {
-         allow read, write: if request.auth != null;
+       match /Posts/{postId} {
+         function isOwner(post) {
+           return request.auth != null && post.email == request.auth.token.email;
+         }
+
+         allow read: if request.auth != null;
+         allow create: if isOwner(request.resource.data);
+         allow update: if isOwner(resource.data) && isOwner(request.resource.data);
+         allow delete: if isOwner(resource.data);
        }
      }
    }
@@ -64,12 +74,21 @@ A minimal social media app built with Kotlin and Android. Users can register and
    rules_version = '2';
    service firebase.storage {
      match /b/{bucket}/o {
-       match /{allPaths=**} {
-         allow read, write: if request.auth != null;
+       match /images/{imageName} {
+         function isOwner(image) {
+           return request.auth != null && image.metadata.owner == request.auth.uid;
+         }
+
+         allow read: if request.auth != null;
+         allow create: if resource == null && isOwner(request.resource);
+         allow update: if isOwner(resource) && isOwner(request.resource);
+         allow delete: if request.auth != null && (resource == null || isOwner(resource));
        }
      }
    }
    ```
+
+   The app saves the user ID as `owner` in the metadata of every image it uploads. Images uploaded without it can only be changed or deleted from the Firebase Console. Deleting a missing image is allowed, so that it does not block the account deletion.
 
 ## Build & Run
 - Android Studio: Sync Gradle and press Run to deploy `app`.
@@ -84,8 +103,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 Notes
-- Android 13+ uses the Photo Picker (no storage permission).
-- Android 12 and below requests `READ_EXTERNAL_STORAGE` when picking from gallery.
+- Images are selected with the Photo Picker on every Android version, so no storage permission is needed.
+- The app always uses the light theme.
 
 ## Screenshots
 

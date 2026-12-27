@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background of the app icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:pathData="M0,0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="88"
+                android:endY="52"
+                android:startX="24"
+                android:startY="28"
+                android:type="linear">
+                <item android:color="#FF35E8FB" android:offset="0" />
+                <item android:color="#FF7AAEFF" android:offset="0.5" />
+                <item android:color="#FFDB7DFC" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <path
+        android:pathData="M0,0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="40"
+                android:endY="92"
+                android:startX="66"
+                android:startY="48"
+                android:type="linear">
+                <item android:color="#001F5FEA" android:offset="0" />
+                <item android:color="#D91F5FEA" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>

@@ -20,8 +20,15 @@ class RecyclerAdapter(private val postArrayList: ArrayList<Post>) : RecyclerView
         holder.binding.displayNameTextView.text = String.format("%s : ", postArrayList[position].displayName)
         val comment = holder.binding.displayNameTextView.text.toString() + postArrayList[position].comment
         holder.binding.commentTextView.text = comment
+
+        // Clear the image of the previous post, because the rows are reused
+        val imageView = holder.binding.imageView
+        Picasso.get().cancelRequest(imageView)
+        imageView.setImageDrawable(null)
         postArrayList[position].imageUri?.let {
-            Picasso.get().load(it).into(holder.binding.imageView)
+            // Scale down large images to the screen size
+            val metrics = imageView.resources.displayMetrics
+            Picasso.get().load(it).resize(metrics.widthPixels, metrics.heightPixels).centerInside().onlyScaleDown().into(imageView)
         }
     }
 
